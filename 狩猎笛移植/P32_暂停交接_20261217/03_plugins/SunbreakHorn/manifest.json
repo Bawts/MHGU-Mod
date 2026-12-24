@@ -1,0 +1,16 @@
+{
+  "manifest_version": 1,
+  "id": "local/sunbreak_horn",
+  "version": "0.1.8-p11",
+  "name": "曙光狩猎笛",
+  "authors": [
+    "local"
+  ],
+  "description": "P11 非狩技动作预览。新增招式仅供动作测试，不含完整判定与旋律。",
+  "requires": {},
+  "conflicts": {},
+  "load": {
+    "after": [],
+    "before": []
+  }
+}

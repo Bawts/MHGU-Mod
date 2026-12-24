@@ -1,0 +1,8 @@
+道具箱扩容 0.5.5
+只安装本 MOD 时，把完整包顶层的“道具箱扩容”目录放入游戏 mods。源码文件夹仅供开发。
+在 Windows 的工程根目录使用 Python 3 运行 python -B 03_plugins/ItemBox/build.py。
+工程目录需要保留 03_plugins 中随附的公共链接文件和 NRO 转换脚本。
+请自行准备 MHGU 1.4.0 的 01_reference/01_code/decompiled/main.c、main_text.bin，以及 02_toolchain/winlibs/mingw64/bin 下的 GCC 和 liblz4.dll、02_toolchain/arm-none-eabi-gcc/bin 下的 ARM GCC 工具链。
+构建验证会从 MHGU_GAME_DIR 指定的游戏目录读取 mhgurecomp.exe 和 data/exefs/sdk，从 MHGU_SAVE_DIR 指定的存档父目录读取 save_0/system。构建时游戏目录默认 D:/MHGU，测试存档父目录默认为游戏目录。
+插件运行时直接访问游戏挂载的 savedata:/ItemBox。构建验证的本机路径不会写入运行时存档逻辑。
+产物位于 04_build/道具箱扩容/P5.5。包中不含游戏文件、用户存档或编译器。

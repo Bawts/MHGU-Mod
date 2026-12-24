@@ -1,0 +1,18 @@
+{
+  "manifest_version": 1,
+  "id": "local/bow_aim_charge",
+  "version": "0.2.42",
+  "name": "弓箭大修",
+  "authors": [
+    "local"
+  ],
+  "description": "优化瞄准与准星、平射升蓄、空战升蓄、武士道滑步、反转AX和强走时间翻倍。",
+  "requires": {},
+  "conflicts": {
+    "local/bow_overhaul": "*"
+  },
+  "load": {
+    "after": [],
+    "before": []
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "target": "MHGU 1.4.0 / MHGURecomp 0.20.x / Forge 2.0.0",
+  "merged_from": [
+    "\u7784\u51c6\u89c6\u89d2\u8c03\u6574\uff08\u539f \u76f8\u673a\u8ddd\u79bb\uff08\u53cc\u901a\u9053\uff09v2.1.0\uff0chook main+0x1C33C lookAt\uff09",
+    "\u79fb\u9664\u7784\u51c6\u955c\uff08\u539f \u8f7b\u5f29\u81ea\u7531\u89c6\u89d2 v1.0.3\uff0chook main+0x27E774 R aim timer\uff09",
+    "\u540c\u65f6\u89e3\u9501\u5c04\u51fb\u51c6\u661f\uff08\u539f \u5f29\u540e\u5ea7\u81ea\u7531\u7784\u51c6 v1.3.0\uff0chook main+0x2A1738 \u4f5c\u540e\u5ea7\u5224\u636e\uff09"
+  ],
+  "abi": "ARM32 softfp (aapcs), ARM mode only",
+  "compiler": "arm-none-eabi-gcc.exe (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 14.2.1 20241119",
+  "imports": [
+    "forge_hook_create",
+    "forge_input_getMouseMove",
+    "forge_log",
+    "forge_mem_getMainTextAddr",
+    "igBeginDisabled",
+    "igButton",
+    "igCheckbox",
+    "igCollapsingHeader_TreeNodeFlags",
+    "igEndDisabled",
+    "igImFileClose",
+    "igImFileOpen",
+    "igImFileRead",
+    "igImFileWrite",
+    "igSliderFloat"
+  ],
+  "exports": [
+    "fini",
+    "forge_onImGuiRender",
+    "forge_onInit",
+    "forge_onLoad",
+    "forge_onUpdate",
+    "init"
+  ],
+  "relocations": 14,
+  "text_relocations": 0,
+  "nro_bytes": 24576,
+  "settings_path": "camdistance_dual.ini (host stdio via ImFile, not nn::fs)",
+  "settings_keys": [
+    "enabled",
+    "no_scope",
+    "freeaim",
+    "sync_aim",
+    "normal_pct",
+    "aim_pct",
+    "aim_lat"
+  ],
+  "game_tested": false
+}

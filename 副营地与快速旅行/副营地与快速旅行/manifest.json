@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "id": "local/camp_travel",
+  "name": "副营地与快速旅行",
+  "version": "0.28.0",
+  "authors": [
+    "Local"
+  ],
+  "description": "GU 任务子菜单快速旅行，15 张地图、30 个实测出口。仅通过绑定键打开菜单。",
+  "requires": {},
+  "conflicts": {},
+  "load": {
+    "after": [],
+    "before": []
+  }
+}

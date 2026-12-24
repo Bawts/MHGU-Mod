@@ -1,19 +1,17 @@
-# MHGU 插件库
+# MHGU 模组
 
-[下载全部 11 个原始压缩包](https://github.com/Bawts/MHGU-Mod/releases/tag/archive-2026-12-24) · [SHA-256 校验清单](SHA256SUMS.txt)
+点击模组名称进入项目页。各目录保留原包结构，版本以导入时的压缩包为准。
 
-每个链接下载一个独立的 ZIP。表中保留本地原名，附件采用英文文件名，内容与原包逐字节一致。源码标记按包内可见文件统计。
-
-| 本地原名与下载 | 大小 | 包内内容 |
-|---|---:|---|
-| [任务快速出发_v1.6.0.zip](https://github.com/Bawts/MHGU-Mod/releases/download/archive-2026-12-24/quest-start-v1.6.0.zip) | 0.04 MiB | 含源码 |
-| [副营地与快速旅行_v0.28.0_完整包.zip](https://github.com/Bawts/MHGU-Mod/releases/download/archive-2026-12-24/camp-fast-travel-v0.28.0.zip) | 503.24 MiB | 含源码 |
-| [弓箭大修-0.2.42.zip](https://github.com/Bawts/MHGU-Mod/releases/download/archive-2026-12-24/bow-overhaul-0.2.42.zip) | 0.11 MiB | 含源码 |
-| [弩瞄准优化_v1.5.0.zip](https://github.com/Bawts/MHGU-Mod/releases/download/archive-2026-12-24/bowgun-aim-v1.5.0.zip) | 0.04 MiB | 含源码 |
-| [护石工坊_v0.3.5_完整包.zip](https://github.com/Bawts/MHGU-Mod/releases/download/archive-2026-12-24/talisman-workshop-v0.3.5.zip) | 0.07 MiB | 含源码 |
-| [曙光长枪_P13_完整版.zip](https://github.com/Bawts/MHGU-Mod/releases/download/archive-2026-12-24/sunbreak-lance-P13.zip) | 3.57 MiB | 含源码 |
-| [曙光风格道具_v0.3.7_完整包.zip](https://github.com/Bawts/MHGU-Mod/releases/download/archive-2026-12-24/mobile-items-v0.3.7.zip) | 0.89 MiB | 含源码 |
-| [杂货商上架扩展_分店版_v1.0.0.zip](https://github.com/Bawts/MHGU-Mod/releases/download/archive-2026-12-24/shop-expansion-v1.0.0.zip) | 13.55 MiB | ARC 资源和说明文档 |
-| [狩猎笛移植_交接.zip](https://github.com/Bawts/MHGU-Mod/releases/download/archive-2026-12-24/hunting-horn.zip) | 38.70 MiB | 含源码 |
-| [道具箱扩容_v0.5.5_完整包.zip](https://github.com/Bawts/MHGU-Mod/releases/download/archive-2026-12-24/item-box-v0.5.5.zip) | 0.04 MiB | 含源码 |
-| [铁匠铺1素材.zip](https://github.com/Bawts/MHGU-Mod/releases/download/archive-2026-12-24/smithy-materials.zip) | 0.20 MiB | ARC 资源 |
+| 模组 | 版本 | 开发资料 | 说明 |
+| --- | --- | --- | --- |
+| [任务快速出发](任务快速出发/) | v1.6.0 | [源码](任务快速出发/任务快速出发/源代码/) | [阅读](任务快速出发/任务快速出发/README.md) |
+| [副营地与快速旅行](副营地与快速旅行/) | v0.28.0 | [源码](副营地与快速旅行/源码/03_plugins/Subcamp/) | [阅读](副营地与快速旅行/使用与构建.txt) |
+| [弓箭大修](弓箭大修/) | 0.2.42 | [源码](弓箭大修/开发资料/BowAimCharge/) | [阅读](弓箭大修/开发资料/开发速查.md) |
+| [弩瞄准优化](弩瞄准优化/) | v1.5.0 | [源码](弩瞄准优化/弩瞄准优化/源代码/) | [阅读](弩瞄准优化/弩瞄准优化/README.md) |
+| [护石工坊](护石工坊/) | v0.3.5 | [源码](护石工坊/源码/03_plugins/CharmWorkshop/) | [阅读](护石工坊/先读我.txt) |
+| [曙光长枪](曙光长枪/) | P13 | [源码](曙光长枪/源码/03_plugins/SunbreakLance/) | [阅读](曙光长枪/请先阅读.md) |
+| [曙光风格道具](曙光风格道具/) | v0.3.7 | [源码](曙光风格道具/源码/03_plugins/MobileItems/) | [阅读](曙光风格道具/文档/安装与构建.md) |
+| [杂货商上架扩展](杂货商上架扩展/) | 分店版-v1.0.0 | ARC 资源 | [阅读](杂货商上架扩展/README.md) |
+| [狩猎笛移植](狩猎笛移植/) | P32交接 | [源码](狩猎笛移植/P32_暂停交接_20261217/03_plugins/SunbreakHorn/) | [阅读](狩猎笛移植/P32_暂停交接_20261217/先读我.md) |
+| [道具箱扩容](道具箱扩容/) | v0.5.5 | [源码](道具箱扩容/源码/03_plugins/ItemBox/) | [阅读](道具箱扩容/源码/构建说明.txt) |
+| [铁匠铺1素材](铁匠铺1素材/) | 未标版本 | ARC 资源 | 无附带说明 |

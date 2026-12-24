@@ -1,0 +1,74 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>THEME_TITLE · 场景预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151a1b;color:#f5eed9;font:15px system-ui}main{margin:auto;width:min(1200px,94vw);padding:4vh 0}h1{font:600 26px system-ui;margin:8px 0}small{color:#d8b581;letter-spacing:3px}header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:2vh}button{font:inherit;border-radius:5px;border:1px solid #526160;color:inherit;background:#263233;padding:9px 17px;cursor:pointer}button[aria-pressed=true]{background:#e0bc83;color:#171e20;border-color:#e0bc83}canvas{display:block;width:100%;height:clamp(300px,63vh,760px);touch-action:none;cursor:grab;background:#202627;border-radius:10px}p{color:#bccac5;line-height:1.7}b{color:#fde4af}#error{color:#fc9}</style>
+<main><header><div><small>MHGU　/　AREAS</small><h1>THEME_TITLE · 副营地</h1></div><nav><button>面向出口</button><button>支给箱</button><button>床铺</button><button>俯视布局</button><button>冷火塘</button><button>洞顶</button><button>左侧</button><button>右侧</button></nav></header>
+<canvas></canvas><p id=error></p><p><b>拖动旋转　·　滚轮缩放</b>　初始视角在营地中央。俯视图的青色圆点标出到达位置，正上方为唯一出口。<br>SURFACES。光照和洞口雾效仅供预览，尚未接入游戏碰撞和交互。</p></main>
+<script>
+const c=document.querySelector('canvas'),gl=c.getContext('webgl',{alpha:false,antialias:true});
+function fail(msg){document.querySelector('#error').textContent=msg;throw Error(msg)}
+if(!gl)fail('请在支持 WebGL 的浏览器中打开，或使用同目录的 GLB 模型。');
+const raw=Uint8Array.from(atob('MODEL_DATA'),s=>s.charCodeAt(0)),n=new DataView(raw.buffer).getUint32(12,true),doc=JSON.parse(new TextDecoder().decode(raw.subarray(20,20+n)));
+function bytes(i){const v=doc.bufferViews[i];return raw.subarray(28+n+v.byteOffset,28+n+v.byteOffset+v.byteLength)}
+const program=gl.createProgram();
+function shader(type,source){
+ const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))fail(gl.getShaderInfoLog(s));gl.attachShader(program,s)
+}
+shader(gl.VERTEX_SHADER,`
+attribute vec3 pos;attribute vec2 uv;
+uniform vec3 eye,forward,right,up;uniform vec2 lens;uniform float top;
+varying vec2 t;varying vec3 p;
+void main(){
+ p=pos;t=uv;vec3 d=p-eye;float z=dot(d,forward);
+ gl_Position=vec4(vec2(dot(d,right),dot(d,up))*lens,z*1.002-.08,z);
+ if(top>.5) gl_Position=vec4(pos.x*lens.x,-pos.z*lens.y,-pos.y*.13,1.);
+}`);
+shader(gl.FRAGMENT_SHADER,`
+precision highp float;
+varying vec2 t;varying vec3 p;uniform sampler2D tex;uniform float top;
+float sq(vec2 d){return dot(d,d);}
+void main(){
+ if(top>.5 && (p.y>2.5 || p.z< -5.85 || (p.y<.01 && length(p.xz)>5.1 && abs(p.x)>1.62)))discard;
+ vec3 col=texture2D(tex,t).rgb;
+ float door=exp(-sq((p.xz-vec2(0.,-4.8))*vec2(.5,.28)));
+ float bed=exp(-sq((p.xz-vec2(0.,3.))*vec2(.29,.5)));
+ float sky=smoothstep(4.7,9.,-p.z)*smoothstep(-.1,.95,p.y);
+ vec3 light=vec3(.85,.87,.90)+vec3(.62,.46,.29)*bed+vec3(.43,.65,.78)*door;
+ light*=1.-.38*smoothstep(3.8,5.5,length(p.xz));
+ light*=1.-.52*smoothstep(2.8,5.7,p.y);
+ if(p.y>.12 && p.y<.46 && length(p.xz-vec2(2.48,-2.26))<.54)light*=.46;
+ if(p.y<.01){
+  vec2 b=max(abs(p.xz-vec2(0.,3.38))-vec2(1.98,.94),0.);
+  vec2 a=max(abs(p.xz-vec2(-2.6,-3.1))-vec2(.78,.72),0.);
+  light*=1.-.79*exp(-min(min(min(sq(a),sq(b)),sq(max(abs(p.xz-vec2(3.4,-1.18))-vec2(.51,.16),0.))),pow(max(0.,length(p.xz-vec2(2.48,-2.26))-.69),2.))*6.);
+ }
+ col=mix(min(col*light,vec3(.86)),vec3(.84,.93,.96),sky);
+ if(top>.5 && length(p.xz)<.21) col=length(p.xz)<.15?vec3(0.,1.,1.):vec3(.03);
+ gl_FragColor=vec4(col,1.);
+}`);
+gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))fail(gl.getProgramInfoLog(program));gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
+function buffer(i,kind){const b=gl.createBuffer();gl.bindBuffer(kind,b);gl.bufferData(kind,bytes(doc.accessors[i].bufferView),gl.STATIC_DRAW);return b}
+const meshes=doc.meshes.map(m=>{let q=m.primitives[0];return [buffer(q.attributes.POSITION,gl.ARRAY_BUFFER),buffer(q.attributes.TEXCOORD_0,gl.ARRAY_BUFFER),buffer(q.indices,gl.ELEMENT_ARRAY_BUFFER),doc.accessors[q.indices].count,q.material]});
+const textures=[],buttons=[...document.querySelectorAll('button')];
+let yaw=0,pitch=-.18,zoom=1,mode=0;
+function draw(){
+ if(textures.length!==doc.images.length)return;
+ const w=c.width=Math.round(c.clientWidth*devicePixelRatio),h=c.height=Math.round(c.clientHeight*devicePixelRatio);
+ gl.viewport(0,0,w,h);gl.clearColor(.07,.09,.1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const u=k=>gl.getUniformLocation(program,k),s=Math.sin(yaw),a=Math.cos(yaw),b=Math.sin(pitch),d=Math.cos(pitch),top=mode===3;
+ gl.uniform3f(u('eye'),0,1.56,0);gl.uniform3f(u('forward'),s*d,b,-a*d);gl.uniform3f(u('right'),a,0,s);gl.uniform3f(u('up'),-s*b,d,a*b);
+ gl.uniform1f(u('top'),+top);let scale=top?Math.min(w/h,1)/6:Math.min(1.37,w/h*.82);
+ gl.uniform2f(u('lens'),scale*zoom*h/w,scale*zoom);
+ function attr(k,b,n){let i=gl.getAttribLocation(program,k);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,0,0)}
+ for(let [p,t,f,n,m] of meshes){attr('pos',p,3);attr('uv',t,2);gl.bindTexture(gl.TEXTURE_2D,textures[m]);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,f);gl.drawElements(gl.TRIANGLES,n,gl.UNSIGNED_SHORT,0)}
+}
+function select(i){mode=i;[yaw,pitch,zoom]=[[0,-.15,1],[-.68,-.17,1.48],[Math.PI,-.35,1.14],[0,0,1],[.83,-.39,1.72],[.14,.55,1],[-1.80,-.14,1.25],[1.78,-.14,1.25]][i];buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));draw()}
+buttons.forEach((b,i)=>b.onclick=()=>select(i));c.onpointerdown=e=>c.setPointerCapture(e.pointerId);
+c.onpointermove=e=>{if(!c.hasPointerCapture(e.pointerId)||mode===3)return;yaw-=e.movementX*.006;pitch=Math.max(-1.5,Math.min(1.5,pitch+e.movementY*.006));draw()};
+c.onwheel=e=>{e.preventDefault();zoom=Math.max(.63,Math.min(2.6,zoom*Math.exp(-e.deltaY*.001)));draw()};window.onresize=draw;
+(async()=>{for(const v of doc.images){
+ let img=new Image();img.src=URL.createObjectURL(new Blob([bytes(v.bufferView)],{type:'image/png'}));await img.decode();URL.revokeObjectURL(img.src);
+ let t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D);textures.push(t)
+}select(0)})().catch(e=>fail(String(e)));
+</script></html>
+

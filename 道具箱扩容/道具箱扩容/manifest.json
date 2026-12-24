@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "id": "local/itembox",
+  "name": "道具箱扩容",
+  "version": "0.5.5",
+  "authors": [
+    "Local"
+  ],
+  "description": "原生道具箱 50 页。原箱优先存至 99，扩展库存优先扣除，合计上限 9999。",
+  "requires": {},
+  "conflicts": {},
+  "load": {
+    "after": [],
+    "before": []
+  }
+}

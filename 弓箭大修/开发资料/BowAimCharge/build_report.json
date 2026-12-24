@@ -1,0 +1,43 @@
+{
+  "target": "MHGU 1.4.0 / MHGURecomp 0.21.1 / Forge 2.0.0",
+  "adept_slide": true,
+  "abi": "ARM32 softfp (aapcs), ARM mode only",
+  "compiler": "arm-none-eabi-gcc.exe (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 14.2.1 20241119",
+  "imports": [
+    "ImDrawList_AddCircleFilled",
+    "ImDrawList_PathArcTo",
+    "ImDrawList_PathStroke",
+    "forge_hook_create",
+    "forge_log",
+    "forge_mem_getMainTextAddr",
+    "igBeginDisabled",
+    "igButton",
+    "igCheckbox",
+    "igCollapsingHeader_TreeNodeFlags",
+    "igColorEdit3",
+    "igEndDisabled",
+    "igGetForegroundDrawList_Nil",
+    "igGetMainViewport",
+    "igImFileClose",
+    "igImFileOpen",
+    "igImFileRead",
+    "igImFileWrite",
+    "igIndent",
+    "igSliderInt",
+    "igText",
+    "igUnindent"
+  ],
+  "exports": [
+    "fini",
+    "forge_onImGuiFreeRender",
+    "forge_onImGuiRender",
+    "forge_onInit",
+    "forge_onLoad",
+    "forge_onUpdate",
+    "init"
+  ],
+  "relocations": 22,
+  "text_relocations": 0,
+  "nro_bytes": 90112,
+  "game_tested": false
+}

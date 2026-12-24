@@ -1,0 +1,16 @@
+{
+  "manifest_version": 1,
+  "id": "local/sunbreak_horn",
+  "version": "0.1.29-p32",
+  "name": "曙光狩猎笛",
+  "authors": [
+    "local"
+  ],
+  "description": "P32 GU 原生旋律谱与动态笛色，三音、气炎和四曲计时。",
+  "requires": {},
+  "conflicts": {},
+  "load": {
+    "after": [],
+    "before": []
+  }
+}

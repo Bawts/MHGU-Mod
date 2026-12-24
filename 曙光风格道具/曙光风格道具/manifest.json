@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "id": "local/sunbreak_mobile_items",
+  "version": "0.3.7",
+  "name": "曙光风格道具",
+  "authors": [
+    "Local"
+  ],
+  "description": "地面移动使用道具，沿用 GU 回复量，支持带额外装饰关节的胸甲和幻化。与旧移动喝药互斥。",
+  "requires": {},
+  "conflicts": {},
+  "load": {
+    "after": [],
+    "before": []
+  }
+}

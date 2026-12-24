@@ -1,0 +1,17 @@
+{
+  "manifest_version": 1,
+  "id": "local/cam_lbg_merged",
+  "version": "1.5.0",
+  "name": "弩瞄准优化",
+  "authors": [
+    "local"
+  ],
+  "description": "弩枪（轻弩 / 重弩）瞄准优化三合一。A 瞄准视角调整：hook main+0x1C33C（lookAt），只改相机眼睛位置且原函数返回后立刻还原，滑块 100% 时位移精确为 0 即完全原版。B 移除瞄准镜：hook main+0x27E774（R 角色长按计时器），拔刀点按 R 直接进越肩、再点按退出，跳过原版瞄准镜阶段。C 同时解锁射击准星（B 的子选项，勾选移除瞄准镜后才显示）：hook main+0x2A1738 作为后座期判据（该函数后座期调用次数为 0、非后座期为每帧 1 次），配合写入冲突检测（每帧末存快照、下帧初比对 player+0x14A0 与 +0x14B8 是否被他人改动），只在真正无人接管的窗口接管鼠标输入，换弹与走位自动让开交给宿主 0.20.0 的 aim_camera，避免双倍速度。C 段换算照抄宿主 runtime/hle/mousecam.c 的 aim_turn（0.08 度/count × 65536/360 × [Mouse]MouseSensitivity，浮点残差 + (int) 截断），只写 player+0x14A0/+0x14B8/+0x14BC/+0x2714 与相机眼睛角 cam+0x9D8/+0x9DC，目标角不碰，读游戏自己的瞄准反转位（options+0x66），不提供灵敏度调节，手感与平时瞄准一致。三段读写的字段互不重叠：A 只碰 cam+0x40..0x48 且即时还原，B 只碰 player 按钮位与越肩档位，C 只碰角度字段。设置存程序目录 camdistance_dual.ini（enabled / no_scope / freeaim / sync_aim / normal_pct / aim_pct / aim_lat）。要求 Forge >= 1.5.1。",
+  "gamebananalink": "",
+  "requires": {},
+  "conflicts": {},
+  "load": {
+    "after": [],
+    "before": []
+  }
+}

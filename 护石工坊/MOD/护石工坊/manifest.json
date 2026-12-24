@@ -1,0 +1,11 @@
+{
+  "manifest_version": 1,
+  "id": "local/charm_workshop",
+  "version": "0.3.5",
+  "name": "护石工坊",
+  "authors": ["local"],
+  "description": "护石工坊 P2.5。工坊各阶段均可按帮助键查看玩法和概率。确认执行会消耗护石。",
+  "requires": {},
+  "conflicts": {},
+  "load": {"after": [], "before": []}
+}
